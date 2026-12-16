@@ -21,7 +21,7 @@ A run clones about 450 MB of sources (pinned tags).
 
 All hosts need:
 
-- `bash` 3.2 or newer, `git`, `python3` 3.7 or newer, `perl`, GNU `make`
+- `bash` 3.2 or newer, `git` with `git-lfs`, `python3` 3.7 or newer, `perl`, GNU `make`
 - `flex` and `yacc` (or `bison`)
 - `clang` 11 or newer (tested: 11, 14, 16, 17 and 23; Clang 10 does not know macOS 11);  
   the SDKs with i386 (macOS 10.9 to 10.13) need Clang 13 or newer and `llvm-nm` (next to `clang` or in the `PATH`):  
@@ -36,28 +36,28 @@ What to install besides the base system:
 **Linux** (Debian/Ubuntu):
 
 ```sh
-apt install git curl python3 perl make flex bison clang xz-utils
+apt install git git-lfs curl python3 perl make flex bison clang xz-utils
 ```
 
 **macOS:** the Command Line Tools provide `git`, `curl`, `python3`, `perl`, `make`, `flex`, `clang` and `bsdtar`  
 (`xz` is not needed, `bsdtar` compresses). Their `yacc` is a stub that needs Xcode, so add `bison`  
-from MacPorts or Homebrew:
+and `git-lfs` from MacPorts or Homebrew:
 
 ```sh
 xcode-select --install
-brew install bison        # or: port install bison
+brew install bison git-lfs   # or: port install bison git-lfs
 ```
 
 **FreeBSD** (packages; `clang`, `flex`, `yacc`, `xz` and `bsdtar` are in the base system):
 
 ```
-git curl python3 perl gmake bash
+git git-lfs curl python3 perl gmake bash
 ```
 
 **OpenBSD** (packages; `clang`, `flex`, `yacc` and `bsdtar` come from the base system or the packages):
 
 ```
-git curl python3 perl gmake bash xz
+git git-lfs curl python3 perl gmake bash xz
 ```
 
 The script looks for bison in `/opt/local/bin`, `/opt/homebrew/opt/bison/bin` and `/usr/local/opt/bison/bin`;  
